@@ -23,6 +23,9 @@ export const config = {
   /** OpenRouter API key — used for simple tasks */
   openrouterApiKey: requireEnv("OPENROUTER_API_KEY"),
 
+  /** Groq API key — used for voice transcription (Whisper) */
+  groqApiKey: requireEnv("GROQ_API_KEY"),
+
   /** Telegram user IDs allowed to interact with this bot */
   allowedUserIds: requireEnv("ALLOWED_USER_IDS")
     .split(",")
@@ -34,6 +37,9 @@ export const config = {
 
   /** Model for simple tasks (via OpenRouter) */
   simpleModel: process.env.SIMPLE_MODEL || "z-ai/glm-4.5-air:free",
+
+  /** Whisper model for voice transcription (via Groq) */
+  whisperModel: process.env.WHISPER_MODEL || "whisper-large-v3",
 
   /** Max agentic loop iterations per message (safety limit) */
   maxIterations: parseInt(process.env.MAX_ITERATIONS || "10", 10),
