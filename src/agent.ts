@@ -10,6 +10,10 @@ import { routeMessage, type RouteDecision } from "./router.js";
 //   Anthropic (direct SDK) — for complex tasks (supports tools)
 //   OpenRouter (OpenAI SDK) — for simple tasks (tools optional)
 
+export type AgentOptions = {
+  source?: "voice" | "text";
+};
+
 const anthropic = new Anthropic({ apiKey: config.anthropicApiKey });
 
 const openrouter = new OpenAI({
@@ -20,7 +24,8 @@ const openrouter = new OpenAI({
 // ── Anthropic agent loop ──
 async function runAnthropicAgent(
   userMessage: string,
-  onThinking?: () => void
+  onThinking?: () => void,
+  options?: AgentOptions
 ): Promise<string> {
   type Message = Anthropic.MessageParam;
   const messages: Message[] = [{ role: "user", content: userMessage }];
@@ -32,7 +37,7 @@ async function runAnthropicAgent(
     const response = await anthropic.messages.create({
       model: config.complexModel,
       max_tokens: 4096,
-      system: getSystemPrompt(),
+      system: getSystemPrompt(options?.source),
       tools: anthropicTools,
       messages,
     });
@@ -78,10 +83,11 @@ async function runAnthropicAgent(
 // ── OpenRouter agent loop (OpenAI-compatible) ──
 async function runOpenRouterAgent(
   userMessage: string,
-  onThinking?: () => void
+  onThinking?: () => void,
+  options?: AgentOptions
 ): Promise<string> {
   const messages: OpenAI.ChatCompletionMessageParam[] = [
-    { role: "system", content: getSystemPrompt() },
+    { role: "system", content: getSystemPrompt(options?.source) },
     { role: "user", content: userMessage },
   ];
 
@@ -153,7 +159,8 @@ async function runOpenRouterAgent(
 // ── Public entry point ──
 export async function runAgent(
   userMessage: string,
-  onThinking?: () => void
+  onThinking?: () => void,
+  options?: AgentOptions
 ): Promise<{ reply: string; route: RouteDecision }> {
   const route = routeMessage(userMessage);
   console.log(`  🧭 Route: ${route.provider} (${route.reason})`);
@@ -161,8 +168,8 @@ export async function runAgent(
   try {
     const reply =
       route.provider === "anthropic"
-        ? await runAnthropicAgent(userMessage, onThinking)
-        : await runOpenRouterAgent(userMessage, onThinking);
+        ? await runAnthropicAgent(userMessage, onThinking, options)
+        : await runOpenRouterAgent(userMessage, onThinking, options);
 
     return { reply, route };
   } catch (err: unknown) {
@@ -173,7 +180,7 @@ export async function runAgent(
     if (route.provider === "openrouter") {
       console.log(`  🔄 Falling back to Anthropic...`);
       try {
-        const reply = await runAnthropicAgent(userMessage, onThinking);
+        const reply = await runAnthropicAgent(userMessage, onThinking, options);
         return { reply, route: { provider: "anthropic", reason: "fallback from openrouter" } };
       } catch (fallbackErr: unknown) {
         const fbMsg = fallbackErr instanceof Error ? fallbackErr.message : String(fallbackErr);
