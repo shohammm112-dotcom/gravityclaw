@@ -45,8 +45,15 @@ bot.on("message:voice", async (ctx) => {
 
     // Download the voice file from Telegram
     const file = await ctx.getFile();
+    if (!file.file_path) {
+      await ctx.reply("Sorry, I couldn't download your voice note. Try again.");
+      return;
+    }
     const fileUrl = `https://api.telegram.org/file/bot${config.telegramToken}/${file.file_path}`;
     const response = await fetch(fileUrl);
+    if (!response.ok) {
+      throw new Error(`Telegram file download failed: ${response.status}`);
+    }
     const buffer = Buffer.from(await response.arrayBuffer());
 
     console.log(`  🎤 [Voice] Transcribing ${duration}s voice note...`);
