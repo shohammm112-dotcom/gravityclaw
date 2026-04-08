@@ -5,17 +5,32 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "start": "tsx src/index.ts"
+    "start": "tsx src/index.ts",
+    "pm2:start": "npx pm2 start ecosystem.config.cjs",
+    "pm2:stop": "npx pm2 stop gravityclaw",
+    "pm2:logs": "npx pm2 logs gravityclaw",
+    "pm2:restart": "npx pm2 restart gravityclaw",
+    "dashboard:dev": "cd dashboard && npm run dev",
+    "dashboard:build": "cd dashboard && npm run build"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "@supabase/supabase-js": "^2.99.3",
+    "cors": "^2.8.6",
     "dotenv": "^16.4.7",
+    "express": "^5.2.1",
     "grammy": "^1.35.0",
     "groq-sdk": "^1.1.1",
+    "node-cron": "^4.2.1",
     "openai": "^4.85.4"
   },
   "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
     "@types/node": "^22.13.10",
+    "@types/node-cron": "^3.0.11",
+    "pm2": "^6.0.14",
     "tsx": "^4.19.3",
     "typescript": "^5.8.2"
   }

@@ -1,0 +1,109 @@
+
+> gravityclaw@1.0.0 pm2:logs
+> npx pm2 logs gravityclaw --lines 50 --nostream
+
+[TAILING] Tailing last 50 lines for [gravityclaw] process (change the value with --lines option)
+/home/ai/.pm2/logs/gravityclaw-out.log last 50 lines:
+0|gravityc | ───────────────────────────────────────
+0|gravityc | 🤖 Loading agent definitions...
+0|gravityc |   ✅ Agent "coordinator" loaded (tier: simple)
+0|gravityc |   ✅ Agent "dev" loaded (tier: complex)
+0|gravityc |   ✅ Agent "personal" loaded (tier: medium)
+0|gravityc |   ✅ Agent "research" loaded (tier: complex)
+0|gravityc | ℹ️ Loaded MCP config from global Antigravity config: <YourUsername>/.gemini/antigravity/mcp_config.json
+0|gravityc | 🔌 Initializing MCP server: filesystem...
+0|gravityc | 🔌 Initializing MCP server: memory...
+0|gravityc | 🔌 Initializing MCP server: StitchMCP...
+0|gravityc | ✅ MCP server 'StitchMCP' connected! Loaded 12 tools.
+0|gravityc | 🔌 Initializing MCP server: supabase-mcp-server...
+0|gravityc | ✅ MCP server 'supabase-mcp-server' connected! Loaded 29 tools.
+0|gravityc | 🔌 Initializing MCP server: github-mcp-server...
+0|gravityc | ✅ MCP server 'github-mcp-server' connected! Loaded 26 tools.
+0|gravityc | 🔌 Initializing MCP server: context7...
+0|gravityc | ✅ MCP server 'context7' connected! Loaded 2 tools.
+0|gravityc | 🔌 Initializing MCP server: perplexity-ask...
+0|gravityc | ✅ MCP server 'perplexity-ask' connected! Loaded 1 tools.
+0|gravityc | 🔌 Initializing MCP server: vercel...
+0|gravityc | ✅ MCP server 'vercel' connected! Loaded 7 tools.
+0|gravityc | 🚀 Gravity Claw is online! Waiting for messages...
+0|gravityc | 
+0|gravityc | ⏱️ Starting proactive heartbeat schedulers (Timezone: Asia/Kolkata)...
+0|gravityc |   📋 Registered users: 5068941780
+0|gravityc |   ✅ Heartbeat crons:
+0|gravityc |      • accountability: daily at 08:00 IST
+0|gravityc |      • checkup: every 6h at 00:00, 06:00, 12:00, 18:00 IST
+0|gravityc |      • morning_priorities: daily at 07:00 IST
+0|gravityc |      • progress_update: every 3h
+0|gravityc |      • evening_review: daily at 21:00 IST
+0|gravityc |      • maintenance: daily at 03:00 IST (silent)
+0|gravityc |      • weekly_review: Sundays at 09:00 IST
+0|gravityc |   🌐 Dashboard running on http://localhost:3000
+0|gravityc | 🧠 Memory system connected to Supabase
+0|gravityc |   ⚠️ [Coordinator] Unrecognized response "", defaulting to personal
+0|gravityc |   🤖 Agent: personal → openrouter [medium]
+0|gravityc |   🔄 [OpenRouter/google/gemini-2.0-flash-001] Iteration 1/10
+0|gravityc |   🔄 Falling back to Gemini...
+0|gravityc |   🔄 [Gemini] Iteration 1/10
+0|gravityc |   ⚠️ [Coordinator] Unrecognized response "", defaulting to personal
+0|gravityc |   🤖 Agent: personal → openrouter [medium]
+0|gravityc |   🔄 [OpenRouter/google/gemini-2.0-flash-001] Iteration 1/10
+0|gravityc |   🔄 Falling back to Gemini...
+0|gravityc |   🔄 [Gemini] Iteration 1/10
+0|gravityc |   ✅ [Gemini] Done after 1 iteration(s)
+0|gravityc |   💰 [Cost] gemini/gemini-2.5-flash (complex) — 16551 tokens, $0.002495, 2913ms
+0|gravityc |   🧠 Extracted 1 fact(s)
+0|gravityc |   ✅ [Gemini] Done after 1 iteration(s)
+0|gravityc |   💰 [Cost] gemini/gemini-2.5-flash (complex) — 16545 tokens, $0.002490, 2803ms
+
+/home/ai/.pm2/logs/gravityclaw-error.log last 50 lines:
+0|gravityc |     "status": "NOT_FOUND"
+0|gravityc |   }
+0|gravityc | }
+0|gravityc | 
+0|gravityc |     at embed (/home/ai/ai-lab/projects/gravityclaw/src/memory/embed.ts:32:11)
+0|gravityc |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+0|gravityc |     at async storeEpisode (/home/ai/ai-lab/projects/gravityclaw/src/memory/store.ts:38:17)
+0|gravityc |     at async <anonymous> (/home/ai/ai-lab/projects/gravityclaw/src/api.ts:140:7)
+0|gravityc |   ❌ [OpenRouter/google/gemini-2.0-flash-001] Error: 402 Insufficient credits. This account never purchased credits. Make sure your key is on the correct account or org, and if so, purchase more at https://openrouter.ai/settings/credits
+0|gravityc |   ❌ Agent error (openrouter): 402 Insufficient credits. This account never purchased credits. Make sure your key is on the correct account or org, and if so, purchase more at https://openrouter.ai/settings/credits
+0|gravityc |   ❌ [OpenRouter/google/gemini-2.0-flash-001] Error: 402 Insufficient credits. This account never purchased credits. Make sure your key is on the correct account or org, and if so, purchase more at https://openrouter.ai/settings/credits
+0|gravityc |   ❌ Agent error (openrouter): 402 Insufficient credits. This account never purchased credits. Make sure your key is on the correct account or org, and if so, purchase more at https://openrouter.ai/settings/credits
+0|gravityc |   ⚠️ [Cost] Failed to log: invalid input syntax for type uuid: "0"
+0|gravityc | ⚠️  Embedding failed, storing without vector: Error: Embedding failed (404): {
+0|gravityc |   "error": {
+0|gravityc |     "code": 404,
+0|gravityc |     "message": "models/text-embedding-004 is not found for API version v1beta, or is not supported for embedContent. Call ListModels to see the list of available models and their supported methods.",
+0|gravityc |     "status": "NOT_FOUND"
+0|gravityc |   }
+0|gravityc | }
+0|gravityc | 
+0|gravityc |     at embed (/home/ai/ai-lab/projects/gravityclaw/src/memory/embed.ts:32:11)
+0|gravityc |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+0|gravityc |     at async storeEpisode (/home/ai/ai-lab/projects/gravityclaw/src/memory/store.ts:38:17)
+0|gravityc |     at async <anonymous> (/home/ai/ai-lab/projects/gravityclaw/src/api.ts:159:25)
+0|gravityc |   ⚠️ [Cost] Failed to log: invalid input syntax for type uuid: "0"
+0|gravityc | ⚠️  Failed to store fact "The user's name is <YourName>.": Error: Embedding failed (404): {
+0|gravityc |   "error": {
+0|gravityc |     "code": 404,
+0|gravityc |     "message": "models/text-embedding-004 is not found for API version v1beta, or is not supported for embedContent. Call ListModels to see the list of available models and their supported methods.",
+0|gravityc |     "status": "NOT_FOUND"
+0|gravityc |   }
+0|gravityc | }
+0|gravityc | 
+0|gravityc |     at embed (/home/ai/ai-lab/projects/gravityclaw/src/memory/embed.ts:32:11)
+0|gravityc |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+0|gravityc |     at async deduplicateAndStoreFacts (/home/ai/ai-lab/projects/gravityclaw/src/memory/extract.ts:74:25)
+0|gravityc |     at async processConversation (/home/ai/ai-lab/projects/gravityclaw/src/memory/extract.ts:132:5)
+0|gravityc | ⚠️  Embedding failed, storing without vector: Error: Embedding failed (404): {
+0|gravityc |   "error": {
+0|gravityc |     "code": 404,
+0|gravityc |     "message": "models/text-embedding-004 is not found for API version v1beta, or is not supported for embedContent. Call ListModels to see the list of available models and their supported methods.",
+0|gravityc |     "status": "NOT_FOUND"
+0|gravityc |   }
+0|gravityc | }
+0|gravityc | 
+0|gravityc |     at embed (/home/ai/ai-lab/projects/gravityclaw/src/memory/embed.ts:32:11)
+0|gravityc |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+0|gravityc |     at async storeEpisode (/home/ai/ai-lab/projects/gravityclaw/src/memory/store.ts:38:17)
+0|gravityc |     at async <anonymous> (/home/ai/ai-lab/projects/gravityclaw/src/api.ts:159:25)
+
